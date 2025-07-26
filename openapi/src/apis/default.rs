@@ -12,12 +12,9 @@ use crate::{models, types::*};
 #[allow(clippy::large_enum_variant)]
 pub enum GetDisplayResponse {
     /// Successful retrieval of display information.
-    Status200_SuccessfulRetrievalOfDisplayInformation
-    (models::DisplayInfo)
-    ,
+    Status200_SuccessfulRetrievalOfDisplayInformation(models::DisplayInfo),
     /// Device not found or internal server error.
-    Status500_DeviceNotFoundOrInternalServerError
-    (models::GetDisplay500Response)
+    Status500_DeviceNotFoundOrInternalServerError(models::GetDisplay500Response),
 }
 
 #[derive(Debug, PartialEq, Serialize, Deserialize)]
@@ -25,16 +22,11 @@ pub enum GetDisplayResponse {
 #[allow(clippy::large_enum_variant)]
 pub enum GetSetupResponse {
     /// Successful device information response.
-    Status200_SuccessfulDeviceInformationResponse
-    (models::DeviceInfo)
-    ,
+    Status200_SuccessfulDeviceInformationResponse(models::DeviceInfo),
     /// Missing ID header.
-    Status404_MissingIDHeader
-    (models::DeviceInfo)
-    ,
+    Status404_MissingIDHeader(models::DeviceInfo),
     /// Internal server error.
-    Status500_InternalServerError
-    (models::ErrorResponse)
+    Status500_InternalServerError(models::ErrorResponse),
 }
 
 #[derive(Debug, PartialEq, Serialize, Deserialize)]
@@ -42,18 +34,12 @@ pub enum GetSetupResponse {
 #[allow(clippy::large_enum_variant)]
 pub enum PostLogResponse {
     /// Successful log reception.
-    Status200_SuccessfulLogReception
-    (models::PostLog200Response)
-    ,
+    Status200_SuccessfulLogReception(models::PostLog200Response),
     /// No device found or created.
-    Status400_NoDeviceFoundOrCreated
-    (models::PostLog400Response)
-    ,
+    Status400_NoDeviceFoundOrCreated(models::PostLog400Response),
     /// Internal server error.
-    Status500_InternalServerError
-    (models::ErrorResponse)
+    Status500_InternalServerError(models::ErrorResponse),
 }
-
 
 /// Default
 #[async_trait]
@@ -63,33 +49,33 @@ pub trait Default<E: std::fmt::Debug + Send + Sync + 'static = ()>: super::Error
     ///
     /// GetDisplay - GET /api/display
     async fn get_display(
-    &self,
-    method: &Method,
-    host: &Host,
-    cookies: &CookieJar,
-      header_params: &models::GetDisplayHeaderParams,
+        &self,
+        method: &Method,
+        host: &Host,
+        cookies: &CookieJar,
+        header_params: &models::GetDisplayHeaderParams,
     ) -> Result<GetDisplayResponse, E>;
 
     /// Set up or retrieve device information..
     ///
     /// GetSetup - GET /api/setup
     async fn get_setup(
-    &self,
-    method: &Method,
-    host: &Host,
-    cookies: &CookieJar,
-      header_params: &models::GetSetupHeaderParams,
+        &self,
+        method: &Method,
+        host: &Host,
+        cookies: &CookieJar,
+        header_params: &models::GetSetupHeaderParams,
     ) -> Result<GetSetupResponse, E>;
 
     /// Receive and process device logs..
     ///
     /// PostLog - POST /api/log
     async fn post_log(
-    &self,
-    method: &Method,
-    host: &Host,
-    cookies: &CookieJar,
-      header_params: &models::PostLogHeaderParams,
-            body: &models::LogRequest,
+        &self,
+        method: &Method,
+        host: &Host,
+        cookies: &CookieJar,
+        header_params: &models::PostLogHeaderParams,
+        body: &models::LogRequest,
     ) -> Result<PostLogResponse, E>;
 }

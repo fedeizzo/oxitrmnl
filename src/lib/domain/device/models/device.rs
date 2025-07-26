@@ -1,5 +1,6 @@
 use std::fmt::Display;
 
+use crate::domain::device::models::macaddress::MacAddress;
 use rand::{distr::Alphanumeric, Rng};
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -41,6 +42,7 @@ impl Device {
     }
 }
 
+#[derive(PartialEq, Eq, PartialOrd, Ord, Clone)]
 pub struct CreateDeviceRequest {
     pub api_key: String,
     pub mac_address: MacAddress,
@@ -65,7 +67,7 @@ impl GetDeviceRequest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum DeviceError {
     Duplicated(String),
     NotExisting(String),
@@ -82,42 +84,36 @@ impl Display for DeviceError {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct MacAddress(String);
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-impl Display for MacAddress {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", &self.0)
+    #[test]
+    fn new_without_api_key() {
+        let mac_address = MacAddress::new("AA:BB:CC:DD:EE:FF").unwrap();
+        let expected_device = Device {
+            api_key: String::new(),
+            mac_address: mac_address.clone(),
+            friendly_name: String::new(),
+        };
+
+        let device = Device::new(String::new(), mac_address.clone());
+
+        assert!(!device.api_key.is_empty());
+        assert_eq!(device.mac_address, expected_device.mac_address);
     }
-}
 
-impl MacAddress {
-    pub fn inner_value(&self) -> &String {
-        &self.0
-    }
-}
+    #[test]
+    fn new_with_api_key() {
+        let mac_address = MacAddress::new("AA:BB:CC:DD:EE:FF").unwrap();
+        let expected_device = Device {
+            api_key: "ciao".to_string(),
+            mac_address: mac_address.clone(),
+            friendly_name: String::new(),
+        };
 
-#[derive(Debug)]
-pub enum MacAddressError {
-    Duplicate,
-    Malformed,
-}
+        let device = Device::new("ciao".to_string(), mac_address.clone());
 
-impl Display for MacAddressError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            MacAddressError::Duplicate => write!(f, "duplicate mac address"),
-            MacAddressError::Malformed => write!(
-                f,
-                "malformed mac address, allowed format: XX-XX-XX-XX-XX-XX"
-            ),
-        }
-    }
-}
-
-impl MacAddress {
-    pub fn new(addr: &str) -> Result<MacAddress, MacAddressError> {
-        // TODO add regex to check the format
-        Ok(MacAddress(addr.to_string()))
+        assert_eq!(device, expected_device);
     }
 }

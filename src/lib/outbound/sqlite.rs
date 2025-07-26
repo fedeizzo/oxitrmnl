@@ -1,8 +1,9 @@
 use log::error;
 use sqlx::{query_as, SqlitePool};
 
+use crate::domain::device::models::macaddress::MacAddress;
 use crate::domain::device::{
-    models::device::{CreateDeviceRequest, Device, DeviceError, GetDeviceRequest, MacAddress},
+    models::device::{CreateDeviceRequest, Device, DeviceError, GetDeviceRequest},
     ports::DeviceRepository,
 };
 

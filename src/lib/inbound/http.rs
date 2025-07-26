@@ -10,10 +10,8 @@ use oxitrmnl_openapi::{
     types::Nullable,
 };
 
-use crate::domain::device::{
-    models::device::{CreateDeviceRequest, MacAddress},
-    ports::DeviceService,
-};
+use crate::domain::device::models::macaddress::MacAddress;
+use crate::domain::device::{models::device::CreateDeviceRequest, ports::DeviceService};
 
 #[derive(Clone)]
 pub struct HttpServer<S: DeviceService> {

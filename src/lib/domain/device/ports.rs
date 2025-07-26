@@ -1,7 +1,10 @@
 use std::future::Future;
 
+use mockall::automock;
+
 use super::models::device::{CreateDeviceRequest, Device, DeviceError, GetDeviceRequest};
 
+#[automock]
 pub trait DeviceRepository {
     fn create_device(
         &self,
